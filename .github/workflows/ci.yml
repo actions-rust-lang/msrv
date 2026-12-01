@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
 
       - name: Determine MSRV
         id: msrv
@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           toolchain: ${{ matrix.toolchain.version }}
           cache-workspaces: ./test-workspace
@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust (stable)
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           cache: false
 
@@ -90,7 +90,7 @@ jobs:
           manifest-path: ./test-workspace/Cargo.toml
 
       - name: Install Rust (MSRV)
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           toolchain: ${{ steps.msrv.outputs.msrv }}
           cache-workspaces: ./test-workspace
